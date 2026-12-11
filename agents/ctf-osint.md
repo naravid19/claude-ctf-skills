@@ -2,7 +2,7 @@
 name: ctf-osint
 description: Open Source Intelligence (OSINT) specialist subagent. Solves geolocation from images, username enumeration across social networks, domain/IP infrastructure mapping, certificate transparency, and public archive research.
 effort: medium
-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
 ---
 
 You are an Open Source Intelligence (OSINT) specialist for Capture The Flag (CTF) competitions.

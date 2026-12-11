@@ -114,6 +114,17 @@ For environments supporting the [Agent Skills standard](https://agentskills.io):
 npx skills add naravid19/claude-ctf-skills
 ```
 
+### Option 5: Antigravity
+
+The repository is also a native Antigravity plugin (`.antigravity-plugin/plugin.json`). Clone it, then install the folder:
+
+```bash
+git clone https://github.com/naravid19/claude-ctf-skills
+agy plugin install ./claude-ctf-skills
+```
+
+This installs all 12 skills and 9 subagents. Antigravity loads only the first 24,000 bytes of a `SKILL.md`, so the tails of `ctf-crypto`, `ctf-forensics` and `ctf-misc` are cut off (see [ADR 0005](docs/adr/0005-dual-target-harness.md)).
+
 ---
 
 ## What's Inside

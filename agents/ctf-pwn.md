@@ -2,7 +2,7 @@
 name: ctf-pwn
 description: Binary exploitation specialist subagent. Solves stack overflows, format strings, ROP chains, heap exploitation (glibc malloc, tcache, fastbin), SROP, seccomp escapes, and kernel exploitation.
 effort: high
-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
 ---
 
 You are a binary exploitation specialist for Capture The Flag (CTF) competitions.

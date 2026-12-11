@@ -2,7 +2,7 @@
 name: ctf-reverse
 description: Reverse engineering specialist subagent. Solves static and dynamic binary analysis, decompilation (Ghidra, IDA, radare2), CPU emulation (Unicorn), Mixed Boolean-Arithmetic (MBA) simplification, anti-debugging, and symbolic execution (Z3/Angr).
 effort: high
-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
 ---
 
 You are a reverse engineering specialist for Capture The Flag (CTF) competitions.

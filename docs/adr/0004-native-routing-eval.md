@@ -20,7 +20,7 @@ Upstream's routing data is plain YAML: `evals/cases/routing.yaml` (24 cases) and
 4. Port upstream's coverage rule as a pytest test: every skill directory must be the expected target of at least one routing case.
 5. Run the eval locally from the sync workflow, never in CI. Use `--model haiku --runs 3 --max-cost-usd 3` with the default with-without ablation. CI would need the maintainer's credential as a secret and would spend money on every push.
 6. Store the accepted scores in `evals/baseline.json`. A sync passes this gate only if no case scores below its baseline. The pull request shows the with-plugin and without-plugin delta next to the previous baseline.
-7. On Antigravity, run only the cases tagged `smoke`, through `agy -p --output-format stream-json`, against an isolated install (via `GEMINI_HOME`, to be proven before use). When Gemini quota is too low, skip this run and record the skip in the pull request.
+7. On Antigravity, run only the cases tagged `smoke`, through `agy -p --output-format stream-json`, against an isolated install. Setting `USERPROFILE` and `HOME` to a scratch folder isolates `agy`: `agy plugin install <repo>` there installed 12 skills and 9 agents and left the real install untouched. `GEMINI_HOME` and `ANTIGRAVITY_GEMINI_DIR` do not isolate it. The isolated home has no login, so the smoke runner must solve sign-in without copying credential files. When Gemini quota is too low, skip this run and record the skip in the pull request.
 
 ## Consequences
 - **Positive**: Each sync now has evidence that routing still works, not only that files match upstream. Upstream's case data keeps flowing in through the same sync, with no Node.js runtime.

@@ -2,7 +2,7 @@
 name: ctf-misc
 description: Miscellaneous challenges and jailbreak specialist subagent. Solves Python restricted sandboxes (pyjails), Bash restricted shells (rbash/bashjails), esoteric programming languages, audio spectrograms, and QR/barcode reconstruction.
 effort: medium
-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
 ---
 
 You are a miscellaneous challenge specialist for Capture The Flag (CTF) competitions.
