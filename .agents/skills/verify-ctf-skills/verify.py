@@ -337,6 +337,22 @@ def arm_scores(case: dict) -> dict[str, float]:
 HARD_LINK = "hard link"
 
 
+def linked_files() -> list[str]:
+    """Files in the plugin with a second name, which make the eval refuse.
+
+    The CLI checks ignored files too, but not .git.
+    """
+    linked = []
+    for d, dirs, files in os.walk(REPO):
+        if d == os.fspath(REPO) and ".git" in dirs:
+            dirs.remove(".git")
+        for f in files:
+            path = os.path.join(d, f)
+            if os.stat(path).st_nlink > 1:
+                linked.append(os.path.relpath(path, REPO))
+    return linked
+
+
 def all_runs(case: dict) -> list[dict]:
     return [run for runs in case["arms"].values() for run in runs]
 
@@ -368,23 +384,25 @@ def routing(args: argparse.Namespace) -> int:
     if not claude:
         print("FAIL claude is not on PATH")
         return 1
+    # The CLI refuses every run that starts while any file in the plugin has a
+    # second name, without naming the file, so name it here.
+    if linked := linked_files():
+        print("FAIL files with a second name: " + ", ".join(linked))
+        return 1
     ev = evidence_dir()
     result = run_eval(claude, ev, "routing", args.case, args)
     if result is None:
         return 1
-    # ponytail: one blind retry. The CLI sometimes refuses a case as hard-linked
-    # while no file on disk has a second link; the cause is unknown, so retry
-    # once and let a second refusal fail the gate.
-    for i, case in enumerate(result["cases"]):
-        if not any(HARD_LINK in (r.get("error") or "") for r in all_runs(case)):
-            continue
-        print(f"retry {case['name']}: refused as hard-linked")
-        again = run_eval(claude, ev, f"retry-{case['name']}", case["name"], args)
-        if again and again["cases"]:
-            result["cases"][i] = again["cases"][0]
-            result["costUsd"] = result.get("costUsd", 0) + again.get("costUsd", 0)
-            if again.get("partial"):
-                result["partial"], result["partialReason"] = True, "retry partial"
+    if any(
+        HARD_LINK in (r.get("error") or "")
+        for c in result["cases"]
+        for r in all_runs(c)
+    ):
+        print(
+            "FAIL a run was refused as hard-linked: a process wrote a file with "
+            "two names into the repo during the eval. Run nothing in the repo "
+            "while the eval runs. Linked now: " + (", ".join(linked_files()) or "none")
+        )
     scores = {c["name"]: arm_scores(c) for c in result["cases"]}
     baseline = (
         json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.is_file() else {}
