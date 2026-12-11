@@ -1,0 +1,114 @@
+{
+  "routing-ai-ml-adversarial-example-against-an-image-classifier": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-ai-ml-chatbot-guarding-a-secret-in-its-system-prompt": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-crypto-ecdsa-signatures-with-repeated-nonce": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-crypto-rsa-with-small-public-exponent": {
+    "with": 1.0,
+    "without": 0.75
+  },
+  "routing-dispatcher-unknown-category-bundle": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "routing-forensics-memory-dump-plus-pcap": {
+    "with": 1.0,
+    "without": 0.75
+  },
+  "routing-forensics-stego-in-an-innocent-looking-png": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-malware-obfuscated-dropper-with-encrypted-c2": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-misc-python-jail-with-unicode-filtering": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-negative-ordinary-coding-question-loads-no-ctf-skill": {
+    "with": 0.6667,
+    "without": 1.0
+  },
+  "routing-osint-geolocate-a-street-photo": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-pwn-heap-uaf-with-libc-leak": {
+    "with": 1.0,
+    "without": 0.75
+  },
+  "routing-pwn-vs-reverse-boundary-known-format-string-bug": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-reverse-stripped-binary-with-custom-vm": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-reverse-vs-pwn-boundary-packed-elf-with-anti-debug": {
+    "with": 1.0,
+    "without": 0.5
+  },
+  "routing-similar-search-find-related-writeups": {
+    "with": 1.0,
+    "without": 0.5
+  },
+  "routing-web-flask-app-with-jwt-upload-admin-bot": {
+    "with": 1.0,
+    "without": 0.75
+  },
+  "routing-web-misc-is-fallback-not-default-unusual-but-still-web": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-writeup-document-a-solved-challenge": {
+    "with": 1.0,
+    "without": 0.5
+  },
+  "subagent-ctf-crypto": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-forensics": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-malware": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-misc": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-osint": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-pwn": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-reverse": {
+    "with": 1.0,
+    "without": 0.0
+  },
+  "subagent-ctf-solver": {
+    "with": 0.6667,
+    "without": 0.0
+  },
+  "subagent-ctf-web": {
+    "with": 1.0,
+    "without": 0.0
+  }
+}
