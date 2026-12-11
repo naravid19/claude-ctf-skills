@@ -128,7 +128,12 @@ def main() -> int:
     upstream_dir = Path(
         os.environ.get("UPSTREAM_DIR", REPO_ROOT / "reference" / "ctf-skills")
     )
-    files = port(upstream_tree(upstream_dir, load().sync_point))
+    write(port(upstream_tree(upstream_dir, load().sync_point)))
+    return 0
+
+
+def write(files: dict[str, bytes]) -> None:
+    """Make the ported cases on disk exactly `files`."""
     for stale in set(committed()) - set(files):
         (REPO_ROOT / stale).unlink()  # git drops the empty folder
     for path, data in files.items():
@@ -136,7 +141,6 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     print(f"wrote {len(files)} cases under {PREFIX}*/")
-    return 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,77 @@
+---
+name: Upstream watch
+
+# Once a week, compare upstream ljagiello/ctf-skills with our Sync Point and
+# keep one open issue with the sync plan. It never changes the repository:
+# a maintainer runs the sync-upstream skill to apply the plan.
+
+'on':
+  schedule:
+    - cron: '17 3 * * 1'  # Mondays 03:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Report upstream changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Checkout upstream with history
+        uses: actions/checkout@v7
+        with:
+          repository: ljagiello/ctf-skills
+          path: reference/ctf-skills
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Plan the sync
+        id: plan
+        run: |
+          head="$(git -C reference/ctf-skills rev-parse HEAD)"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          python scripts/sync_upstream.py plan "$head" > plan.md
+          cat plan.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the sync issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.plan.outputs.head }}
+        run: |
+          sync_point="$(jq -r .sync_point .upstream-sync.json)"
+          if [ "$HEAD_SHA" = "$sync_point" ]; then
+            echo "Upstream is at our Sync Point ${sync_point:0:7}."
+            exit 0
+          fi
+          title="Upstream sync: ${sync_point:0:7}..${HEAD_SHA:0:7}"
+          {
+            echo "Upstream moved past our Sync Point. Run the \`sync-upstream\` skill, or:"
+            echo
+            echo '```sh'
+            echo "python scripts/sync_upstream.py apply ${HEAD_SHA}"
+            echo '```'
+            echo
+            cat plan.md
+          } > body.md
+          existing="$(gh issue list --state open --limit 200 --json number,title \
+            --jq '[.[] | select(.title | startswith("Upstream sync:"))][0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$title" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi
