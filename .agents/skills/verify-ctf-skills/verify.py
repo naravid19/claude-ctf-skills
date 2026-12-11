@@ -334,6 +334,34 @@ def arm_scores(case: dict) -> dict[str, float]:
     }
 
 
+HARD_LINK = "hard link"
+
+
+def all_runs(case: dict) -> list[dict]:
+    return [run for runs in case["arms"].values() for run in runs]
+
+
+def run_eval(
+    claude: str, ev: Path, label: str, case: str | None, args: argparse.Namespace
+) -> dict | None:
+    """Run `claude plugin eval` and return its --json result, or None."""
+    out = ev / f"{label}.json"
+    cmd = [claude, "plugin", "eval", str(REPO), "--model", "haiku"]
+    cmd += ["--runs", str(args.runs), "--max-cost-usd", str(args.max_cost_usd)]
+    cmd += ["--no-publish", "--trust-plugin", "--json", str(out)]
+    # Results left in evals/results/ are hard-linked, and the next run refuses
+    # every case because of them, so keep them out of the plugin.
+    cmd += ["--output-dir", str(ev / f"{label}-results")]
+    cmd += ["--report", str(ev / f"{label}.html")]
+    cmd += ["--case", case] if case else []
+    print("$ " + " ".join(cmd[1:]))
+    proc = subprocess.run(cmd, cwd=REPO, text=True, encoding="utf-8", errors="replace")
+    if not out.is_file():
+        print(f"FAIL no result file (exit {proc.returncode})")
+        return None
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
 def routing(args: argparse.Namespace) -> int:
     """Gate B2 (ADR 0004): the Routing Eval scores no case below its baseline."""
     claude = shutil.which("claude")
@@ -341,20 +369,22 @@ def routing(args: argparse.Namespace) -> int:
         print("FAIL claude is not on PATH")
         return 1
     ev = evidence_dir()
-    out = ev / "routing.json"
-    cmd = [claude, "plugin", "eval", str(REPO), "--model", "haiku"]
-    cmd += ["--runs", str(args.runs), "--max-cost-usd", str(args.max_cost_usd)]
-    cmd += ["--no-publish", "--trust-plugin", "--json", str(out)]
-    # Results left in evals/results/ are hard-linked, and the next run refuses
-    # every case because of them, so keep them out of the plugin.
-    cmd += ["--output-dir", str(ev / "results"), "--report", str(ev / "report.html")]
-    cmd += ["--case", args.case] if args.case else []
-    print("$ " + " ".join(cmd[1:]))
-    proc = subprocess.run(cmd, cwd=REPO, text=True, encoding="utf-8", errors="replace")
-    if not out.is_file():
-        print(f"FAIL no result file (exit {proc.returncode})")
+    result = run_eval(claude, ev, "routing", args.case, args)
+    if result is None:
         return 1
-    result = json.loads(out.read_text(encoding="utf-8"))
+    # ponytail: one blind retry. The CLI sometimes refuses a case as hard-linked
+    # while no file on disk has a second link; the cause is unknown, so retry
+    # once and let a second refusal fail the gate.
+    for i, case in enumerate(result["cases"]):
+        if not any(HARD_LINK in (r.get("error") or "") for r in all_runs(case)):
+            continue
+        print(f"retry {case['name']}: refused as hard-linked")
+        again = run_eval(claude, ev, f"retry-{case['name']}", case["name"], args)
+        if again and again["cases"]:
+            result["cases"][i] = again["cases"][0]
+            result["costUsd"] = result.get("costUsd", 0) + again.get("costUsd", 0)
+            if again.get("partial"):
+                result["partial"], result["partialReason"] = True, "retry partial"
     scores = {c["name"]: arm_scores(c) for c in result["cases"]}
     baseline = (
         json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.is_file() else {}
@@ -366,8 +396,7 @@ def routing(args: argparse.Namespace) -> int:
     errors = {
         run["error"]
         for case in result["cases"]
-        for runs in case["arms"].values()
-        for run in runs
+        for run in all_runs(case)
         if run.get("error")
     }
     for error in sorted(errors):
@@ -383,7 +412,7 @@ def routing(args: argparse.Namespace) -> int:
             f"without {arms.get('without', float('nan')):.2f} "
             f"baseline {'-' if was is None else f'{was:.2f}'}"
         )
-    print(f"cost: ${result.get('costUsd', 0):.2f}  evidence: {out}")
+    print(f"cost: ${result.get('costUsd', 0):.2f}  evidence: {ev}")
     if args.update_baseline:
         if not ok:
             print("baseline NOT updated: the run failed the gate")
@@ -392,7 +421,7 @@ def routing(args: argparse.Namespace) -> int:
             json.dumps({**baseline, **scores}, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
-        print(f"baseline updated: {BASELINE.relative_to(REPO).as_posix()}")
+        print(f"baseline updated: {BASELINE}")
     return 0 if ok else 1
 
 
