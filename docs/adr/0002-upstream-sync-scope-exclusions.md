@@ -1,7 +1,7 @@
 # ADR 0002: Upstream Sync Scope — Excluded Infrastructure
 
 ## Status
-Accepted
+Accepted. Partially superseded by [ADR 0004](0004-native-routing-eval.md): upstream's routing and solve eval cases are now ported as data.
 
 ## Date
 2026-10-24

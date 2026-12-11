@@ -1,0 +1,42 @@
+{
+  "upstream": "https://github.com/ljagiello/ctf-skills",
+  "sync_point": "2ad85d368a86c2bc1ce13143a3768f4e55fd1c61",
+  "path_mapping": [
+    {"match": ".github/*", "category": "excluded", "reason": "This repository keeps its own CI and issue templates."},
+    {"match": ".opencode/*", "category": "excluded", "reason": "ADR 0002: OpenCode agents are not a Target Harness."},
+    {"match": "evals/*", "category": "excluded", "reason": "ADR 0002: promptfoo suite on Node.js."},
+    {"match": "tests/test_eval_coverage.py", "category": "excluded", "reason": "Checks upstream evals/, which is excluded. ADR 0004 ports the rule."},
+    {"match": "README.md", "category": "excluded", "reason": "Replaced by this repository's plugin README."},
+    {"match": "CONTRIBUTING.md", "category": "excluded", "reason": "Replaced by this repository's contributor guide."},
+    {"match": "CITATION.cff", "category": "excluded", "reason": "Cites this repository, crediting upstream."},
+    {"match": "LICENSE", "category": "excluded", "reason": "Keeps the upstream MIT notice and adds this repository's line."},
+
+    {"match": "ctf-similar-search/SKILL.md", "category": "translated", "target": "skills/ctf-similar-search/SKILL.md",
+     "rewrites": [["./search.sh", "./scripts/search.sh"]],
+     "reason": "ADR 0001 moves skill scripts into scripts/, so the commands must point there."},
+    {"match": "ctf-similar-search/search.py", "category": "translated", "target": "skills/ctf-similar-search/scripts/search.py",
+     "reason": "ADR 0001 moves skill scripts into scripts/."},
+    {"match": "ctf-similar-search/search.sh", "category": "translated", "target": "skills/ctf-similar-search/scripts/search.sh",
+     "reason": "ADR 0001 moves skill scripts into scripts/."},
+
+    {"match": ".gitignore", "category": "shared", "target": "{path}", "reason": "Paths differ under the plugin layout."},
+    {"match": ".markdownlint-cli2.yaml", "category": "shared", "target": "{path}", "reason": "Ignores differ because evals/ and .opencode/ are excluded."},
+    {"match": "pyproject.toml", "category": "shared", "target": "{path}", "reason": "Adds the repo-root pythonpath for pytest."},
+    {"match": "scripts/generate_catalog.py", "category": "shared", "target": "{path}", "reason": "Catalog Generator restyled for this repository."},
+    {"match": "scripts/verify_crypto_examples.py", "category": "shared", "target": "{path}", "reason": "Paths follow the plugin layout."},
+    {"match": "tests/test_cross_references.py", "category": "shared", "target": "{path}", "reason": "Paths follow the plugin layout."},
+    {"match": "tests/test_misc_snippets.py", "category": "shared", "target": "{path}", "reason": "Paths follow the plugin layout."},
+    {"match": "tests/test_pwn_scripts.py", "category": "shared", "target": "{path}", "reason": "Paths follow the plugin layout."},
+    {"match": "tests/test_skill_discoverability.py", "category": "shared", "target": "{path}", "reason": "Paths follow the plugin layout."},
+    {"match": "tests/test_skill_frontmatter.py", "category": "shared", "target": "{path}", "reason": "Paths follow the plugin layout."},
+
+    {"match": "ctf-*", "category": "mirrored", "target": "skills/{path}"},
+    {"match": "solve-challenge/*", "category": "mirrored", "target": "skills/{path}"},
+    {"match": "scripts/*", "category": "mirrored", "target": "{path}"},
+    {"match": "tests/*", "category": "mirrored", "target": "{path}"},
+    {"match": ".lychee.toml", "category": "mirrored", "target": "{path}"},
+    {"match": ".pre-commit-config.yaml", "category": "mirrored", "target": "{path}"},
+    {"match": "CODE_OF_CONDUCT.md", "category": "mirrored", "target": "{path}"},
+    {"match": "SECURITY.md", "category": "mirrored", "target": "{path}"}
+  ]
+}
