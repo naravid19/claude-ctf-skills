@@ -23,6 +23,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Read upstream Sync Point
+        id: sync-point
+        run: echo "sha=$(jq -r .sync_point .upstream-sync.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout upstream at the Sync Point
+        uses: actions/checkout@v7
+        with:
+          repository: ljagiello/ctf-skills
+          ref: ${{ steps.sync-point.outputs.sha }}
+          path: reference/ctf-skills
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
@@ -34,3 +46,5 @@ jobs:
 
       - name: Run tests
         run: python -m pytest tests/ -v
+        env:
+          UPSTREAM_REQUIRED: '1'

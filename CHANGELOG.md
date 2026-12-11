@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- `.upstream-sync.json` records the upstream **Sync Point** (`2ad85d3`) and the **Path Mapping**, which classifies every upstream path as mirrored, translated, shared or excluded.
+- `tests/test_upstream_parity.py` (gate G1) fails when a mirrored or translated file drifts from upstream at the Sync Point, when an upstream path is unclassified, or when a mapping rule matches nothing. The Tests workflow checks out upstream at the Sync Point and requires this gate.
+- Glossary terms for the sync workflow in `CONTEXT.md`, and ADR 0004 (native Routing Eval) and ADR 0005 (Claude Code and Antigravity as Target Harnesses). Both ADRs are accepted, and later changes implement them.
+
 ## 1.3.0 — 2026-11-07
 
 Upstream metadata synchronization through commit `2ad85d3`, multi-subagent specialist architecture expansion, and exploit automation suite expansion with cryptography and reverse engineering generator suites.
