@@ -124,7 +124,7 @@
     "without": 0.0
   },
   "subagent-ctf-solver": {
-    "with": 0.6667,
+    "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-web": {

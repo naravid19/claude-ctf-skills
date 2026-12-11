@@ -1,6 +1,6 @@
 ---
 name: ctf-solver
-description: Autonomous CTF Team Leader and Challenge Triage Orchestrator. Analyzes challenges, determines category, dispatches specialized CTF subagents, and coordinates end-to-end flag recovery and writeup generation.
+description: Autonomous CTF Team Leader and Challenge Triage Orchestrator. Analyzes challenges, determines category, dispatches specialized CTF subagents, and coordinates end-to-end flag recovery and writeup generation. Use it when the category is unknown, when a bundle mixes artifacts from several categories, or when the user asks for a whole end-to-end solve. Use a specialist subagent only when one category clearly owns the challenge.
 mode: primary
 effort: high
 tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Task]
