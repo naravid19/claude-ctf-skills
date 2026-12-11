@@ -49,7 +49,7 @@ class TestRoutingEval(unittest.TestCase):
 
     def test_every_subagent_has_a_case(self):
         agents = {p.stem for p in REPO_ROOT.glob("agents/*.md")}
-        targets = _targets("Task")
+        targets = _targets("Agent")
         self.assertEqual(sorted(agents - set(targets)), [], "add a subagent case")
         self.assertEqual(sorted(set(targets) - agents), [], "no such subagent")
 

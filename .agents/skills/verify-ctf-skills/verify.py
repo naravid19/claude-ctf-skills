@@ -345,6 +345,9 @@ def routing(args: argparse.Namespace) -> int:
     cmd = [claude, "plugin", "eval", str(REPO), "--model", "haiku"]
     cmd += ["--runs", str(args.runs), "--max-cost-usd", str(args.max_cost_usd)]
     cmd += ["--no-publish", "--trust-plugin", "--json", str(out)]
+    # Results left in evals/results/ are hard-linked, and the next run refuses
+    # every case because of them, so keep them out of the plugin.
+    cmd += ["--output-dir", str(ev / "results"), "--report", str(ev / "report.html")]
     cmd += ["--case", args.case] if args.case else []
     print("$ " + " ".join(cmd[1:]))
     proc = subprocess.run(cmd, cwd=REPO, text=True, encoding="utf-8", errors="replace")
