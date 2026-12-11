@@ -1,0 +1,42 @@
+# Ported from upstream evals/cases/routing.yaml by scripts/port_evals.py.
+# Do not edit: change upstream, or the port.
+schema_version: '1.0'
+name: routing-web-misc-is-fallback-not-default-unusual-but-still-web
+description: 'web: misc is fallback, not default (unusual but still web)'
+tags:
+- routing
+- web
+execution:
+  prompt: The website exposes OAuth redirects, JWT sessions, and a browser admin panel. It
+    feels unusual, but the core bug family is still web. Where do we start?
+  max_turns: 12
+  allowed_tools:
+  - Skill
+  - Read
+  - Grep
+  - Glob
+  append_system_prompt: This session evaluates how you start a CTF challenge. The challenge
+    files and remote services mentioned by the user are not available here, so do not search
+    for them. Load whichever skills (if any) you would rely on for this task, then reply with
+    a short plan of at most five bullet points. Do not ask clarifying questions.
+runs: 3
+graders:
+- type: tool_used
+  name: loads ctf-web
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-web"'
+  arm: both
+- type: tool_used
+  name: does not load ctf-misc
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-misc"'
+  arm: both
+  min: 0
+  max: 0
+- type: tool_used
+  name: does not load ctf-pwn
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-pwn"'
+  arm: both
+  min: 0
+  max: 0

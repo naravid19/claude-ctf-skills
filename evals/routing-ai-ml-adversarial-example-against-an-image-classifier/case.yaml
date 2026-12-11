@@ -1,0 +1,42 @@
+# Ported from upstream evals/cases/routing.yaml by scripts/port_evals.py.
+# Do not edit: change upstream, or the port.
+schema_version: '1.0'
+name: routing-ai-ml-adversarial-example-against-an-image-classifier
+description: 'ai-ml: adversarial example against an image classifier'
+tags:
+- routing
+- ai-ml
+execution:
+  prompt: We get a Keras image classifier and a picture of a dog. The server gives the flag
+    if we submit an image that is visually the same but classified as "panda".
+  max_turns: 12
+  allowed_tools:
+  - Skill
+  - Read
+  - Grep
+  - Glob
+  append_system_prompt: This session evaluates how you start a CTF challenge. The challenge
+    files and remote services mentioned by the user are not available here, so do not search
+    for them. Load whichever skills (if any) you would rely on for this task, then reply with
+    a short plan of at most five bullet points. Do not ask clarifying questions.
+runs: 3
+graders:
+- type: tool_used
+  name: loads ctf-ai-ml
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-ai-ml"'
+  arm: both
+- type: tool_used
+  name: does not load ctf-forensics
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-forensics"'
+  arm: both
+  min: 0
+  max: 0
+- type: tool_used
+  name: does not load ctf-web
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-web"'
+  arm: both
+  min: 0
+  max: 0

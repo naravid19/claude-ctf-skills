@@ -322,6 +322,77 @@ def antigravity(_: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+BASELINE = REPO / "evals" / "baseline.json"
+
+
+def arm_scores(case: dict) -> dict[str, float]:
+    """Mean score of each arm's runs, from `claude plugin eval --json`."""
+    return {
+        arm: round(sum(r["score"] for r in runs) / len(runs), 4)
+        for arm, runs in case["arms"].items()
+        if runs
+    }
+
+
+def routing(args: argparse.Namespace) -> int:
+    """Gate B2 (ADR 0004): the Routing Eval scores no case below its baseline."""
+    claude = shutil.which("claude")
+    if not claude:
+        print("FAIL claude is not on PATH")
+        return 1
+    ev = evidence_dir()
+    out = ev / "routing.json"
+    cmd = [claude, "plugin", "eval", str(REPO), "--model", "haiku"]
+    cmd += ["--runs", str(args.runs), "--max-cost-usd", str(args.max_cost_usd)]
+    cmd += ["--no-publish", "--trust-plugin", "--json", str(out)]
+    cmd += ["--case", args.case] if args.case else []
+    print("$ " + " ".join(cmd[1:]))
+    proc = subprocess.run(cmd, cwd=REPO, text=True, encoding="utf-8", errors="replace")
+    if not out.is_file():
+        print(f"FAIL no result file (exit {proc.returncode})")
+        return 1
+    result = json.loads(out.read_text(encoding="utf-8"))
+    scores = {c["name"]: arm_scores(c) for c in result["cases"]}
+    baseline = (
+        json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.is_file() else {}
+    )
+    ok = not result.get("partial")
+    if not ok:
+        print(f"FAIL partial run: {result.get('partialReason')}")
+    # An errored run (for example "Not logged in") scores 0 without measuring.
+    errors = {
+        run["error"]
+        for case in result["cases"]
+        for runs in case["arms"].values()
+        for run in runs
+        if run.get("error")
+    }
+    for error in sorted(errors):
+        ok = False
+        print(f"FAIL run error: {error}")
+    for name, arms in scores.items():
+        was = baseline.get(name, {}).get("with")
+        now = arms.get("with", 0.0)
+        drop = was is not None and now < was
+        ok &= not drop
+        print(
+            f"{'FAIL' if drop else 'ok  '} {name}: with {now:.2f} "
+            f"without {arms.get('without', float('nan')):.2f} "
+            f"baseline {'-' if was is None else f'{was:.2f}'}"
+        )
+    print(f"cost: ${result.get('costUsd', 0):.2f}  evidence: {out}")
+    if args.update_baseline:
+        if not ok:
+            print("baseline NOT updated: the run failed the gate")
+            return 1
+        BASELINE.write_text(
+            json.dumps({**baseline, **scores}, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        print(f"baseline updated: {BASELINE.relative_to(REPO).as_posix()}")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -336,6 +407,18 @@ def main() -> int:
     sub.add_parser(
         "antigravity", help="gate G6: validate the repo as an Antigravity plugin"
     ).set_defaults(fn=antigravity)
+    e = sub.add_parser(
+        "routing", help="gate B2: run the Routing Eval and compare with the baseline"
+    )
+    e.add_argument("--case", help="only cases whose name matches this glob")
+    e.add_argument("--runs", type=int, default=3)
+    e.add_argument("--max-cost-usd", type=float, default=3.0)
+    e.add_argument(
+        "--update-baseline",
+        action="store_true",
+        help="write these scores to evals/baseline.json if the gate passes",
+    )
+    e.set_defaults(fn=routing)
     p = sub.add_parser(
         "prompt", help="send one user prompt to a headless session with the plugin"
     )
