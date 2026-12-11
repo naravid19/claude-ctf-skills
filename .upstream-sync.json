@@ -4,7 +4,8 @@
   "path_mapping": [
     {"match": ".github/*", "category": "excluded", "reason": "This repository keeps its own CI and issue templates."},
     {"match": ".opencode/*", "category": "excluded", "reason": "ADR 0002: OpenCode agents are not a Target Harness."},
-    {"match": "evals/*", "category": "excluded", "reason": "ADR 0002: promptfoo suite on Node.js."},
+    {"match": "evals/cases/routing.yaml", "category": "ported", "target": "evals/routing-*/case.yaml", "reason": "ADR 0004: scripts/port_evals.py turns each promptfoo routing case into a claude plugin eval case."},
+    {"match": "evals/*", "category": "excluded", "reason": "ADR 0002: promptfoo suite on Node.js. ADR 0004 ports only the routing cases."},
     {"match": "tests/test_eval_coverage.py", "category": "excluded", "reason": "Checks upstream evals/, which is excluded. ADR 0004 ports the rule."},
     {"match": "README.md", "category": "excluded", "reason": "Replaced by this repository's plugin README."},
     {"match": "CONTRIBUTING.md", "category": "excluded", "reason": "Replaced by this repository's contributor guide."},

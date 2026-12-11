@@ -18,6 +18,7 @@ venv/
 
 # Generated
 _site/
+evals/results/
 
 # OS
 .DS_Store

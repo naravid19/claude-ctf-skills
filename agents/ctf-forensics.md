@@ -2,7 +2,7 @@
 name: ctf-forensics
 description: Digital forensics specialist subagent. Solves network packet analysis (PCAP), memory forensics (Volatility 3), filesystem images, file carving, steganography, and hidden metadata extraction.
 effort: medium
-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch]
 ---
 
 You are a digital forensics specialist for Capture The Flag (CTF) competitions.

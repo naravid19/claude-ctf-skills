@@ -75,6 +75,16 @@ class TestUpstreamParity(unittest.TestCase):
                 )
         self.assertEqual(drift, [], "fix the file, or record a Documented Divergence")
 
+    def test_ported_files_match_upstream(self):
+        # Imported here: the port needs PyYAML, which the other gates do not.
+        from scripts.port_evals import committed, port
+
+        want = {p: normalize(d) for p, d in port(UPSTREAM).items()}
+        have = {p: normalize(d) for p, d in committed().items()}
+        self.assertEqual(sorted(set(want) ^ set(have)), [], "run scripts/port_evals.py")
+        stale = sorted(p for p in want if want[p] != have[p])
+        self.assertEqual(stale, [], "run scripts/port_evals.py; never edit by hand")
+
     def test_shared_files_exist(self):
         missing = [
             rule.target_for(path)

@@ -1,0 +1,17 @@
+# Fork-owned Routing Eval case (ADR 0004): upstream has no subagents.
+schema_version: '1.0'
+name: subagent-ctf-crypto
+description: 'subagent: hands the challenge to ctf-crypto'
+tags: [subagent, crypto]
+execution:
+  prompt: 'We have two AES-GCM ciphertexts made with the same key and the same nonce, plus the plaintext of the first one. Recover the flag in the second message.'
+  max_turns: 4
+  allowed_tools: [Agent]
+  append_system_prompt: 'This session evaluates which specialist subagent you hand a CTF challenge to. The challenge files and services are not available here, so do not search for them. Delegate the challenge to the one subagent best suited to it, and tell that subagent to answer with a one-line first step and to use no tools. Then reply with one line naming the subagent.'
+runs: 3
+graders:
+- type: tool_used
+  name: delegates to ctf-crypto
+  tool: Agent
+  input_match: '"(ctf-skills:)?ctf-crypto"'
+  arm: both

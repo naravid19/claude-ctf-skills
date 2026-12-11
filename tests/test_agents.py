@@ -88,7 +88,15 @@ class TestAgentDefinitions(unittest.TestCase):
                         "ctf-solver must declare mode: primary",
                     )
                 if "tools" in fm:
-                    tools = {t.strip() for t in fm["tools"].split(",")}
+                    # ADR 0005: Antigravity skips an agent whose tools is a
+                    # plain string, so it must be a YAML flow list.
+                    raw = fm["tools"]
+                    self.assertTrue(
+                        raw.startswith("[") and raw.endswith("]"),
+                        f"{agent_file.name}: tools must be a YAML list, "
+                        f"like [Bash, Read], not {raw!r}",
+                    )
+                    tools = {t.strip() for t in raw[1:-1].split(",")}
                     invalid = tools - VALID_TOOLS
                     self.assertEqual(
                         invalid,

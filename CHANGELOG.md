@@ -8,7 +8,14 @@ All notable changes to this project are documented here. This project adheres to
 
 - `.upstream-sync.json` records the upstream **Sync Point** (`2ad85d3`) and the **Path Mapping**, which classifies every upstream path as mirrored, translated, shared or excluded.
 - `tests/test_upstream_parity.py` (gate G1) fails when a mirrored or translated file drifts from upstream at the Sync Point, when an upstream path is unclassified, or when a mapping rule matches nothing. The Tests workflow checks out upstream at the Sync Point and requires this gate.
+- Antigravity is now a Target Harness (ADR 0005). `.antigravity-plugin/plugin.json` lets `agy plugin install` load the repository as-is: all 12 skills and 9 subagents. `tests/test_plugin_manifests.py` keeps both manifests and the marketplace entry on one name and version.
+- `verify-ctf-skills` (in `.agents/skills/`, with a Claude Code stub in `.claude/skills/`) drives the plugin like a user in both harnesses. Its `antigravity` command is gate G6: it fails when Antigravity skips a skill or agent, or reports a warning that is not known.
+- Routing Eval (ADR 0004) on `claude plugin eval`, in `evals/`: 19 cases ported from upstream's routing cases by `scripts/port_evals.py` (a Ported File, rechecked by gate G1), plus 9 fork-owned cases that check which subagent a challenge goes to. `tests/test_routing_eval.py` requires a case for every skill and every subagent. `verify.py routing` (gate B2) runs the eval locally and fails when a case scores below `evals/baseline.json` or a run errors.
 - Glossary terms for the sync workflow in `CONTEXT.md`, and ADR 0004 (native Routing Eval) and ADR 0005 (Claude Code and Antigravity as Target Harnesses). Both ADRs are accepted, and later changes implement them.
+
+### Changed
+
+- Subagents in `agents/` declare `tools:` as a YAML list. Antigravity skipped all nine when it was a string. `tests/test_agents.py` now enforces the list form.
 
 ## 1.3.0 — 2026-11-07
 

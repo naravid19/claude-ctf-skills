@@ -36,7 +36,7 @@ The upstream commit that this repository last finished mirroring. Every **Upstre
 _Avoid_: last sync, baseline commit
 
 ### Path Mapping
-The table that assigns every upstream path to exactly one category: **Mirrored File**, **Translated File**, **Shared File**, or **Excluded Path**. An upstream path that the table does not cover stops the sync until a person classifies it.
+The table that assigns every upstream path to exactly one category: **Mirrored File**, **Translated File**, **Ported File**, **Shared File**, or **Excluded Path**. An upstream path that the table does not cover stops the sync until a person classifies it.
 
 ### Mirrored File
 An upstream file copied into this repository unchanged (line endings aside), at the path the **Path Mapping** gives it.
@@ -44,11 +44,15 @@ An upstream file copied into this repository unchanged (line endings aside), at 
 ### Translated File
 An upstream file copied with fixed, recorded rewrite rules, because this repository's layout moved something it refers to. Every Translated File is also a **Documented Divergence**.
 
+### Ported File
+An upstream data file that a script converts into this repository's own format, one upstream file to many of ours, such as upstream's routing cases becoming **Routing Eval** cases. The converted files are never edited by hand. Each sync reruns the conversion.
+_Avoid_: Translated File (that one keeps its format)
+
 ### Shared File
 A file that both upstream and this repository edit, such as a test or the **Catalog Generator**. It is merged three ways during a sync, never overwritten.
 
 ### Excluded Path
-An upstream file or directory that is never ported, such as `evals/`, `.opencode/`, or a file this repository replaces with its own, like `README.md`. Each sync still records what changed in it under "Not ported".
+An upstream file or directory that is never ported, such as most of `evals/`, `.opencode/`, or a file this repository replaces with its own, like `README.md`. Each sync still records what changed in it under "Not ported".
 _Avoid_: Excluded Tree
 
 ### Documented Divergence
