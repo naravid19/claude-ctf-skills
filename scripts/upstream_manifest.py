@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = REPO_ROOT / ".upstream-sync.json"
-CATEGORIES = {"mirrored", "translated", "shared", "excluded"}
+CATEGORIES = {"mirrored", "translated", "ported", "shared", "excluded"}
 
 
 @dataclass(frozen=True)

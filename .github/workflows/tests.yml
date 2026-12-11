@@ -42,7 +42,7 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install pytest "galois==0.4.11" "pwntools==4.15.0"
+        run: pip install pytest "galois==0.4.11" "pwntools==4.15.0" "pyyaml==6.0.4"
 
       - name: Run tests
         run: python -m pytest tests/ -v
