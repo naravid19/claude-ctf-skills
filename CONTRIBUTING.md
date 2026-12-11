@@ -153,6 +153,19 @@ pre-commit run --all-files
 - **Security** — Every PR triggers the Skill Security Audit workflow. Critical findings fail the build. Use `<!-- audit-ok -->` to suppress intentional attack documentation.
 - **Links** — The Link Checker (lychee) validates all URLs on every PR and weekly
 
+## Syncing with Upstream
+
+This repository tracks [ljagiello/ctf-skills](https://github.com/ljagiello/ctf-skills). `.upstream-sync.json` records the upstream commit we last synced (the Sync Point) and maps every upstream path to its place here. Every Monday the **Upstream watch** workflow compares upstream with the Sync Point. When upstream has moved, the workflow opens or updates one issue titled `Upstream sync: <old>..<new>` that holds the sync plan.
+
+To see what a sync would change, without changing anything:
+
+```bash
+git -C reference/ctf-skills fetch origin
+python scripts/sync_upstream.py plan
+```
+
+To do the sync, follow the `sync-upstream` skill (`.agents/skills/sync-upstream/SKILL.md`). It runs `scripts/sync_upstream.py apply`, which 3-way merges upstream's changes into this repository. Then it runs the gates. Edit mirrored files only through a sync: `tests/test_upstream_parity.py` fails when a mirrored file differs from upstream at the Sync Point.
+
 ## Pull Request Process
 
 ### Before submitting
