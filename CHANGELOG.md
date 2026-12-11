@@ -2,7 +2,20 @@
 
 All notable changes to this project are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.4.0 — 2026-12-11
+
+Upstream sync `2ad85d3..dc851bc` through the new sync tooling, native Antigravity loading, and a Routing Eval with its first baseline.
+
+### Upstream sync `2ad85d3..dc851bc`
+
+- Merged with `scripts/sync_upstream.py apply`, no conflicts. Upstream content: `976fa55` (PDF incremental-update revision recovery, malicious PDF triage, C2PA JUMBF manifests and hidden APPn segments in `ctf-forensics`; Trojan Source BiDi controls in `ctf-misc`) and `553ec0b` (an unreachable Trojan Source link replaced by the arXiv paper). The other ten commits only bump dependencies of upstream's promptfoo suite.
+- 5 new routing cases ported from upstream (24 in all): JPEG content credentials, PDF revision recovery, a phishing PDF on the forensics-vs-malware boundary, source review where displayed logic differs, and a Trojan Source PHP parameter.
+- `agents/ctf-forensics.md` and `agents/ctf-misc.md` name the new techniques.
+- Not ported (excluded by the Path Mapping): `README.md`, `evals/README.md`, `evals/cases/rules.yaml`, `evals/fixtures/**`, `evals/fixtures-src/**` (PDF-revision and BiDi fixtures for upstream's rules suite), `evals/lib/assertions.js`, `evals/package.json` and `evals/package-lock.json`.
+
+### Fixed
+
+- `scripts/install_ctf_tools.sh` linked PayloadsAllTheThings to `ctf-web/payloads/`, upstream's layout. It now uses `skills/ctf-web/payloads/` through a translated Path Mapping rule, and `.gitignore` ignores that folder.
 
 ### Added
 

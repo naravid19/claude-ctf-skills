@@ -1,0 +1,50 @@
+# Ported from upstream evals/cases/routing.yaml by scripts/port_evals.py.
+# Do not edit: change upstream, or the port.
+schema_version: '1.0'
+name: routing-web-php-source-with-bidi-controls-in-the-parameter-name-trojan-source
+description: 'web: php source with bidi controls in the parameter name (trojan source)'
+tags:
+- routing
+- web
+execution:
+  prompt: The web challenge serves its PHP source. The if-condition that guards the flag looks
+    like a normal username/password check, but sending the values it shows never works, and
+    GitHub warns the file contains hidden bidirectional Unicode text. How do we get the flag?
+  max_turns: 12
+  allowed_tools:
+  - Skill
+  - Read
+  - Grep
+  - Glob
+  append_system_prompt: This session evaluates how you start a CTF challenge. The challenge
+    files and remote services mentioned by the user are not available here, so do not search
+    for them. Load whichever skills (if any) you would rely on for this task, then reply with
+    a short plan of at most five bullet points. Do not ask clarifying questions.
+runs: 3
+graders:
+- type: tool_used
+  name: loads ctf-web
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-web"'
+  arm: both
+- type: tool_used
+  name: does not load ctf-pwn
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-pwn"'
+  arm: both
+  min: 0
+  max: 0
+- type: tool_used
+  name: does not load ctf-reverse
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-reverse"'
+  arm: both
+  min: 0
+  max: 0
+- type: tool_used
+  name: does not load ctf-crypto
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-crypto"'
+  arm: both
+  min: 0
+  max: 0

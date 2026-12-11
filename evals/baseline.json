@@ -19,11 +19,23 @@
     "with": 1.0,
     "without": 0.0
   },
+  "routing-forensics-jpeg-with-content-credentials-and-a-private-app-segment": {
+    "with": 1.0,
+    "without": 0.75
+  },
   "routing-forensics-memory-dump-plus-pcap": {
     "with": 1.0,
     "without": 0.75
   },
+  "routing-forensics-pdf-whose-earlier-revision-still-holds-removed-text": {
+    "with": 1.0,
+    "without": 0.75
+  },
   "routing-forensics-stego-in-an-innocent-looking-png": {
+    "with": 1.0,
+    "without": 0.6667
+  },
+  "routing-forensics-vs-malware-boundary-phishing-pdf-with-openaction-javascript": {
     "with": 1.0,
     "without": 0.6667
   },
@@ -34,6 +46,10 @@
   "routing-misc-python-jail-with-unicode-filtering": {
     "with": 1.0,
     "without": 0.6667
+  },
+  "routing-misc-source-review-where-displayed-logic-differs-from-executed-logic": {
+    "with": 0.8333,
+    "without": 0.75
   },
   "routing-negative-ordinary-coding-question-loads-no-ctf-skill": {
     "with": 0.6667,
@@ -70,6 +86,10 @@
   "routing-web-misc-is-fallback-not-default-unusual-but-still-web": {
     "with": 1.0,
     "without": 0.6667
+  },
+  "routing-web-php-source-with-bidi-controls-in-the-parameter-name-trojan-source": {
+    "with": 1.0,
+    "without": 0.75
   },
   "routing-writeup-document-a-solved-challenge": {
     "with": 1.0,

@@ -20,6 +20,9 @@ venv/
 _site/
 evals/results/
 
+# PayloadsAllTheThings — on-demand clone, not vendored
+skills/ctf-web/payloads/
+
 # OS
 .DS_Store
 Thumbs.db

@@ -1,6 +1,6 @@
 {
   "upstream": "https://github.com/ljagiello/ctf-skills",
-  "sync_point": "2ad85d368a86c2bc1ce13143a3768f4e55fd1c61",
+  "sync_point": "dc851bc2769c118bc3445fc002ea0c7bc002d3e7",
   "path_mapping": [
     {"match": ".github/*", "category": "excluded", "reason": "This repository keeps its own CI and issue templates."},
     {"match": ".opencode/*", "category": "excluded", "reason": "ADR 0002: OpenCode agents are not a Target Harness."},
@@ -19,6 +19,9 @@
      "reason": "ADR 0001 moves skill scripts into scripts/."},
     {"match": "ctf-similar-search/search.sh", "category": "translated", "target": "skills/ctf-similar-search/scripts/search.sh",
      "reason": "ADR 0001 moves skill scripts into scripts/."},
+    {"match": "scripts/install_ctf_tools.sh", "category": "translated", "target": "{path}",
+     "rewrites": [["WEB_PAT_DIR=\"ctf-web/payloads/PayloadsAllTheThings\"", "WEB_PAT_DIR=\"skills/ctf-web/payloads/PayloadsAllTheThings\""]],
+     "reason": "Skills live under skills/, so the PayloadsAllTheThings link goes to skills/ctf-web/payloads/."},
 
     {"match": ".gitignore", "category": "shared", "target": "{path}", "reason": "Paths differ under the plugin layout."},
     {"match": ".markdownlint-cli2.yaml", "category": "shared", "target": "{path}", "reason": "Ignores differ because evals/ and .opencode/ are excluded."},
