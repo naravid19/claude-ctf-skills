@@ -20,3 +20,4 @@ Your role is to solve sandbox escapes, jail environments, unusual encodings, and
 3. **Puzzles & Audio:**
    - Check spectrograms of audio files (`sox`, `audacity`).
    - Decode esoteric languages (Brainfuck, Whitespace, Piet, Befunge) or corrupted barcode matrices.
+   - Source that behaves differently from how it displays: scan for Trojan Source BiDi control characters (U+202A-U+202E, U+2066-U+2069) and send them byte-for-byte (`encodings.md`).

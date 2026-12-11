@@ -16,6 +16,7 @@ Your role is to analyze forensic artifacts, extract hidden or transmitted files,
 2. **Analysis by Type:**
    - Network (PCAP): Filter HTTP streams, DNS queries, TLS handshakes, or USB HID payloads using `tshark` or `tcpdump`.
    - Memory Dumps: Analyze Windows/Linux memory with `volatility3` (process trees, dumped memory regions, malfind, network connections).
-   - Steganography: Analyze LSB embedding in PNG/BMP (`zsteg`), JPEG metadata, audio frequency artifacts (`audacity`, `sox`).
+   - Steganography: Analyze LSB embedding in PNG/BMP (`zsteg`), JPEG metadata (unknown APPn segments and C2PA manifests need `exiftool -v3`), audio frequency artifacts (`audacity`, `sox`).
+   - Documents (PDF): Recover earlier incremental-update revisions by cutting the file after each non-zero `startxref`, and triage active content (`/OpenAction`, `/JS`, embedded files) without opening it (`stego-advanced-2.md`).
    - Disk/Filesystem: Mount images, analyze undeleted inodes, carvers (`foremost`, `scalpel`).
 3. **Artifact Reconstruction & Flag Extraction:** Recover reconstructed payloads and extract flags.

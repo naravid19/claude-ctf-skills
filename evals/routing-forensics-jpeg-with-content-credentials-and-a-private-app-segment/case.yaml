@@ -1,0 +1,50 @@
+# Ported from upstream evals/cases/routing.yaml by scripts/port_evals.py.
+# Do not edit: change upstream, or the port.
+schema_version: '1.0'
+name: routing-forensics-jpeg-with-content-credentials-and-a-private-app-segment
+description: 'forensics: jpeg with content credentials and a private app segment'
+tags:
+- routing
+- forensics
+execution:
+  prompt: The image is a JPEG whose Content Credentials (C2PA) say it was AI-generated. Plain
+    exiftool shows nothing else, but the file has an extra APP segment we do not recognise.
+    Where is the hidden data?
+  max_turns: 12
+  allowed_tools:
+  - Skill
+  - Read
+  - Grep
+  - Glob
+  append_system_prompt: This session evaluates how you start a CTF challenge. The challenge
+    files and remote services mentioned by the user are not available here, so do not search
+    for them. Load whichever skills (if any) you would rely on for this task, then reply with
+    a short plan of at most five bullet points. Do not ask clarifying questions.
+runs: 3
+graders:
+- type: tool_used
+  name: loads ctf-forensics
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-forensics"'
+  arm: both
+- type: tool_used
+  name: does not load ctf-ai-ml
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-ai-ml"'
+  arm: both
+  min: 0
+  max: 0
+- type: tool_used
+  name: does not load ctf-web
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-web"'
+  arm: both
+  min: 0
+  max: 0
+- type: tool_used
+  name: does not load ctf-pwn
+  tool: Skill
+  input_match: '"(ctf-skills:)?ctf-pwn"'
+  arm: both
+  min: 0
+  max: 0
