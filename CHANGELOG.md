@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- `ctf-solver` now says when to pick it: an unknown category, a bundle that spans several categories, or an end-to-end solve. A mixed bundle went to `ctf-forensics` in 2 of 10 runs before; `subagent-ctf-solver` now passes 43 of 43 runs, and its baseline is 1.00.
+- `solve-challenge` no longer loads for a plain coding question. A translated rule in `.upstream-sync.json` adds one sentence to its mirrored description; the negative routing case went from 19 of 30 passing runs to 48 of 54.
+
 ## 1.4.0 — 2026-12-11
 
 Upstream sync `2ad85d3..dc851bc` through the new sync tooling, native Antigravity loading, and a Routing Eval with its first baseline.

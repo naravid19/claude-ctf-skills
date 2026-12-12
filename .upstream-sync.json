@@ -22,6 +22,9 @@
     {"match": "scripts/install_ctf_tools.sh", "category": "translated", "target": "{path}",
      "rewrites": [["WEB_PAT_DIR=\"ctf-web/payloads/PayloadsAllTheThings\"", "WEB_PAT_DIR=\"skills/ctf-web/payloads/PayloadsAllTheThings\""]],
      "reason": "Skills live under skills/, so the PayloadsAllTheThings link goes to skills/ctf-web/payloads/."},
+    {"match": "solve-challenge/SKILL.md", "category": "translated", "target": "skills/{path}",
+     "rewrites": [["not the deepest reference for category-specific techniques.", "not the deepest reference for category-specific techniques. Do not use it for an ordinary programming task that involves no challenge artifact."]],
+     "reason": "The Routing Eval's negative case loaded solve-challenge for a plain coding question in 11 of 30 runs; this sentence cut that to 2 of 20."},
 
     {"match": ".gitignore", "category": "shared", "target": "{path}", "reason": "Paths differ under the plugin layout."},
     {"match": ".markdownlint-cli2.yaml", "category": "shared", "target": "{path}", "reason": "Ignores differ because evals/ and .opencode/ are excluded."},
