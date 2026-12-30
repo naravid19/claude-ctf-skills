@@ -52,7 +52,7 @@ This runs pytest with `UPSTREAM_REQUIRED=1` (gate G1, parity at the new Sync Poi
 python .agents/skills/verify-ctf-skills/verify.py routing
 ```
 
-A new ported case has no baseline yet. Read its scores, and add them with `--case <name> --update-baseline` only when they look right. A case that scores below its baseline is a routing regression: fix it before the pull request.
+A new ported case has no baseline yet. Read its scores, and add them with `--case <name> --runs 10 --update-baseline` only when they look right. A case the gate fails is a routing regression: fix it before the pull request.
 
 ## 5. Pull request
 
