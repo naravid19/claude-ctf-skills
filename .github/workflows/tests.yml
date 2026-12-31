@@ -42,7 +42,11 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install pytest "galois==0.4.11" "pwntools==4.15.0" "pyyaml==6.0.4"
+        run: |
+          pip install pytest "galois==0.4.11" "pwntools==4.15.0" "pyyaml==6.0.4" \
+            "sympy==1.14.0" "fpylll==0.6.4" "cysignals==1.13.1" "pycryptodome==4.8.1" "httpx==0.29.0"
+          # Tests skip when one of these does not import. Fail here instead.
+          python -c "import sympy, fpylll, Crypto, httpx"
 
       - name: Run tests
         run: python -m pytest tests/ -v

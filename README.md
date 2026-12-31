@@ -39,8 +39,8 @@ flowchart TD
         Reverse["ctf-reverse (22 docs + Unicorn tracer)"]
         Crypto["ctf-crypto (20 docs + Padding Oracle & RSA suites)"]
         Forensics["ctf-forensics (15 docs)"]
-        Misc["ctf-misc (13 docs incl. Pyjail & Bashjail)"]
-        AIML["ctf-ai-ml (4 docs)"]
+        Misc["ctf-misc (14 docs incl. Pyjail & Bashjail)"]
+        AIML["ctf-ai-ml (3 docs)"]
         Malware["ctf-malware (4 docs)"]
         OSINT["ctf-osint (4 docs)"]
         SimilarSearch["ctf-similar-search (Tavily writeup search)"]
@@ -139,7 +139,7 @@ This installs all 12 skills and 9 subagents.
 | [**ctf-crypto**](skills/ctf-crypto/SKILL.md) | 20 | 2 | RSA (Wiener, Fermat, Common Factor, Hastad, Common Modulus, Bleichenbacher), CBC padding oracle suite (decrypt & forge), AES modes, ECC (Pollard rho, invalid curve), lattices (LLL, CVP, LWE), Diffie-Hellman confinement, Poly1305, Post-Quantum, ZKP |
 | [**ctf-forensics**](skills/ctf-forensics/SKILL.md) | 15 | — | Memory analysis (Volatility 3), ext4/NTFS disk images, PCAP network streams, steganography (incl. C2PA/APPn segments), PDF revision recovery & malicious PDF triage, registry forensics, side-channel power/timing, audio & SDR |
 | [**ctf-misc**](skills/ctf-misc/SKILL.md) | 14 | — | Pyjail sandbox escapes (audit-hook trampolines), Bashjail escapes (`BASH_ENV` injection), esoteric languages, Trojan Source BiDi controls, QR polyglots, z3 constraint solving |
-| [**ctf-ai-ml**](skills/ctf-ai-ml/SKILL.md) | 4 | — | Adversarial perturbation (FGSM), prompt injection, LLM jailbreaks, model extraction, training data poisoning, LoRA adapter tampering |
+| [**ctf-ai-ml**](skills/ctf-ai-ml/SKILL.md) | 3 | — | Adversarial perturbation (FGSM), prompt injection, LLM jailbreaks, model extraction, training data poisoning, LoRA adapter tampering |
 | [**ctf-malware**](skills/ctf-malware/SKILL.md) | 4 | — | PowerShell/VBS deobfuscation, C2 traffic extraction, PE/.NET reversing, shellcode extraction, YARA rule generation, anti-analysis detection, MCP tooling |
 | [**ctf-osint**](skills/ctf-osint/SKILL.md) | 4 | — | Geolocation, DNS infrastructure, username correlation, reverse image search, Google dorking, Wayback Machine archives, MCP tooling |
 

@@ -29,8 +29,11 @@ This installs hooks that run automatically on every commit:
 ### Install test dependencies
 
 ```bash
-pip install pytest "galois==0.4.11" "pwntools==4.15.0"
+pip install pytest "galois==0.4.11" "pwntools==4.15.0" "pyyaml==6.0.4" "sympy==1.14.0" "pycryptodome==4.8.1" "httpx==0.29.0"
+pip install "fpylll==0.6.4" "cysignals==1.13.1"  # Linux and macOS only: fpylll has no Windows wheel
 ```
+
+A test skips when its library is missing. CI installs all of them.
 
 ## Adding Techniques to an Existing Skill
 
