@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- The Tests workflow installs `sympy`, `fpylll`, `cysignals`, `pycryptodome` and `httpx`. Without them it skipped 15 crypto tests and one web test on every run. It now fails when one of them does not import.
+- `README.md` listed 4 docs for `ctf-ai-ml` (3) and 13 for `ctf-misc` in the diagram (14). `tests/test_readme_counts.py` compares both the table and the diagram with the files on disk.
+
 ## 1.5.0 — 2026-12-31
 
 Upstream sync `dc851bc..0e29246`: install lines that named the wrong package are fixed, and every `SKILL.md` loads in full in Antigravity. The Routing Eval gate no longer fails on noise.
