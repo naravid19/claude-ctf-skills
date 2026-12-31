@@ -62,6 +62,7 @@ Conventions:
 - Start each technique with an h2 (`##`) heading
 - Include working code examples in fenced code blocks with a language tag
 - Use placeholder hostnames (`example.com`, `attacker.com`) — never real infrastructure
+- Install lines (`pip`, `uvx`, `cargo`, …) must name the package the tool's authors publish: check that the registry page links back to the tool's repository. If the tool is not published there, give its `git clone` or release download instead, because agents run these lines and anyone can claim an unused name. `tests/test_install_names.py` fails on names already known to be wrong
 - Attribute the source CTF/competition in the heading when known
 - Keep explanations concise — this is a quick reference, not a tutorial
 
@@ -71,6 +72,7 @@ After adding a technique `.md` file, update the parent `SKILL.md`:
 
 - Add the technique to the **Additional Resources** list if you modified an existing file
 - If you created a new technique `.md` file, add a new entry to the list with a relative link
+- Keep the `SKILL.md` body (everything after the frontmatter) at or under 24,000 bytes. Antigravity silently drops the rest, and `tests/test_skill_body_size.py` fails above that size. Move one-liner sections into the skill's `field-notes.md` and leave a short pointer in `SKILL.md`
 - **Fork-Owned Exploit Scripts (`skills/<category>/scripts/*.py`)**: To preserve Zero-Diff Upstream Content Parity on `SKILL.md` (per [ADR 0003](docs/adr/0003-multi-subagent-specialist-architecture.md)), do **not** append fork-only `scripts/*.py` entries to `SKILL.md`. Instead, register new exploit scripts in `agents/ctf-<category>.md` and `README.md` (`scripts/generate_catalog.py` discovers `scripts/*.py` automatically).
 
 ### 4. Update the README table

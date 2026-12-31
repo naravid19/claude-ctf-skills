@@ -29,3 +29,6 @@ A probe plugin showed that `tools: [Bash, Read, Grep]` loads in both Claude Code
 - **Positive**: One copy of each repository skill serves both harnesses.
 - **Trade-off**: Two manifests can drift. The manifest test exists to catch that.
 - **Trade-off**: Antigravity users still lose the tail of three skills until upstream changes, and this repository cannot fix that alone.
+
+## Update 2026-12-31
+Upstream split the three files (ljagiello/ctf-skills#136), and the sync to `0e29246` brought the split here. Every `SKILL.md` now fits, `tests/test_skill_body_size.py` keeps it so, and gate G6 no longer accepts a truncation warning. This retires decision 5, the truncation exception in decision 4 and the last trade-off.

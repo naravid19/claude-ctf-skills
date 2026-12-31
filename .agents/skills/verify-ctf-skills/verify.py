@@ -262,21 +262,7 @@ def run(args: argparse.Namespace) -> int:
     return proc.returncode
 
 
-TRUNCATED = "only the first 24000 are loaded"
 CONTRIBUTOR_FILE = "AGENTS.md"  # repo instructions, never meant to load as a rule
-
-
-def is_mirrored(path: str) -> bool:
-    """True when `path` (ours) is a Mirrored File per the Path Mapping."""
-    sys.path.insert(0, str(REPO))
-    from scripts.upstream_manifest import load
-
-    manifest = load()
-    upstream = path.removeprefix("skills/")
-    rule = manifest.classify(upstream)
-    return bool(
-        rule and rule.category == "mirrored" and rule.target_for(upstream) == path
-    )
 
 
 def antigravity(_: argparse.Namespace) -> int:
@@ -312,9 +298,7 @@ def antigravity(_: argparse.Namespace) -> int:
         sev, file, msg = f.get("severity"), f.get("file", ""), f.get("message", "")
         if sev == "note":
             continue
-        if sev == "warning" and TRUNCATED in msg and is_mirrored(file):
-            print(f"known {file}: {msg} (Mirrored File, fix upstream)")
-        elif sev == "warning" and file == CONTRIBUTOR_FILE and "never loaded" in msg:
+        if sev == "warning" and file == CONTRIBUTOR_FILE and "never loaded" in msg:
             print(f"known {file}: contributor instructions, not a plugin rule")
         else:
             ok = False
