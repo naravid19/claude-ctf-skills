@@ -30,7 +30,7 @@ This installs hooks that run automatically on every commit:
 
 ```bash
 pip install pytest "galois==0.4.11" "pwntools==4.15.0" "pyyaml==6.0.4" "sympy==1.14.0" "pycryptodome==4.8.1" "httpx==0.29.0"
-pip install "fpylll==0.6.4" "cysignals==1.13.1"  # Linux and macOS only: fpylll has no Windows wheel
+pip install "fpylll==0.6.4" cysignals  # Linux and macOS only: fpylll has no Windows wheel
 ```
 
 A test skips when its library is missing. CI installs all of them.
@@ -80,7 +80,7 @@ After adding a technique `.md` file, update the parent `SKILL.md`:
 
 ### 4. Update the README table
 
-Update the skill's row in `README.md`: increment the **Files** count if you added a new file, and add the technique name to the **Description** column.
+Update the skill's row in `README.md`: increment the **Docs** or **Scripts** count if you added a new file, and add the technique name to the **Key Techniques & Attack Vectors** column. Update the same docs count in the diagram at the top. `tests/test_readme_counts.py` fails when a count does not match the files on disk, or when a skill is missing from `README.md`.
 
 ### PayloadsAllTheThings — external bulk payloads (ctf-web)
 

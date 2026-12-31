@@ -6,8 +6,9 @@ All notable changes to this project are documented here. This project adheres to
 
 ### Fixed
 
-- The Tests workflow installs `sympy`, `fpylll`, `cysignals`, `pycryptodome` and `httpx`. Without them it skipped 15 crypto tests and one web test on every run. It now fails when one of them does not import.
-- `README.md` listed 4 docs for `ctf-ai-ml` (3) and 13 for `ctf-misc` in the diagram (14). `tests/test_readme_counts.py` compares both the table and the diagram with the files on disk.
+- The Tests workflow installs `sympy`, `fpylll`, `cysignals`, `pycryptodome` and `httpx`. Without them it skipped 15 crypto tests and one web test on every run. It now fails when a test library does not import, and gives the `ctf-pwn` script import test the binary it needs, so that test runs too.
+- `README.md` listed 4 docs for `ctf-ai-ml` (3) and 13 for `ctf-misc` in the diagram (14). `tests/test_readme_counts.py` compares the table, the diagram and the totals with the files on disk, and fails when a skill is not listed.
+- The README step in `CONTRIBUTING.md` names the right columns, the diagram and the test that checks them.
 
 ## 1.5.0 — 2026-12-31
 
