@@ -1,4 +1,4 @@
-"""README.md states how many docs and scripts each skill has. Compare with disk."""
+"""README.md lists every skill and states file counts. Compare with disk."""
 
 import re
 import unittest
@@ -37,6 +37,23 @@ class TestReadmeCounts(unittest.TestCase):
         for skill, docs in nodes.items():
             with self.subTest(skill=skill):
                 self.assertEqual(int(docs), _docs(skill))
+
+    def test_every_skill_is_listed(self):
+        for skill in (REPO_ROOT / "skills").glob("*/SKILL.md"):
+            link = skill.relative_to(REPO_ROOT).as_posix()
+            with self.subTest(link=link):
+                self.assertIn(f"]({link})", README)
+
+    def test_totals_match_disk(self):
+        skills = len(list((REPO_ROOT / "skills").glob("*/SKILL.md")))
+        agents = len(list((REPO_ROOT / "agents").glob("*.md")))
+        self.assertIn(f"all {skills} skills and {agents} subagents", README)
+
+    def test_writeup_counts_match_disk(self):
+        folder = REPO_ROOT / "skills" / "ctf-pwn" / "pwnable-tw"
+        writeups = sum(p.name != "README.md" for p in folder.glob("*.md"))
+        stated = re.findall(r"(\d+) pwnable\.tw writeups", README)
+        self.assertEqual({int(n) for n in stated}, {writeups})
 
 
 if __name__ == "__main__":
