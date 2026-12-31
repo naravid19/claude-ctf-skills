@@ -2,15 +2,30 @@
 
 All notable changes to this project are documented here. This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.5.0 — 2026-12-31
+
+Upstream sync `dc851bc..0e29246`: install lines that named the wrong package are fixed, and every `SKILL.md` loads in full in Antigravity. The Routing Eval gate no longer fails on noise.
+
+### Security
+
+- Skills and `scripts/install_ctf_tools.sh` no longer tell an agent to install a package that is not the tool (upstream `2454bf2`). `FSEventsParser`, `retdec-decompiler`, `simba-simplifier`, `mcp-server-windbg` and `jadx-mcp-server` are third-party placeholders on PyPI, `tavily` is not Tavily's SDK, `coppersmith` and `bleichenbacher` are unregistered names anyone can claim, and the crates.io `flatter` is an unrelated tool. Version 1.4.0 and earlier contain these lines. `tests/test_install_names.py` fails if one comes back.
+
+### Upstream sync `dc851bc..0e29246`
+
+- Merged with `scripts/sync_upstream.py apply`, no conflicts. Upstream content: `b616f89` (moves one-liner sections of `ctf-crypto`, `ctf-forensics` and `ctf-misc` into a new `field-notes.md` each, so every `SKILL.md` body fits in 24,000 bytes) and `2454bf2` (the install fixes above). `64e914a` only edits upstream's README, and the other three commits bump dependencies of upstream's promptfoo suite.
+- Upstream's new `tests/test_install_names.py` and `tests/test_skill_body_size.py` are translated: the first skips the `reference/` clone, the second looks under `skills/`.
+- `agents/ctf-crypto.md`, `agents/ctf-forensics.md` and `agents/ctf-misc.md` list `field-notes.md`. `CONTRIBUTING.md` takes upstream's two new rules.
+- Not ported (excluded by the Path Mapping): `CONTRIBUTING.md`, `README.md`, `evals/README.md`, `evals/cases/rules.yaml`, `evals/lib/assertions.js`, `evals/package.json` and `evals/package-lock.json`.
 
 ### Fixed
 
 - `ctf-solver` now says when to pick it: an unknown category, a bundle that spans several categories, or an end-to-end solve. A mixed bundle went to `ctf-forensics` in 2 of 10 runs before; `subagent-ctf-solver` now passes 43 of 43 runs, and its baseline is 1.00.
+- `verify.py routing` fails when `--case` matches no case. It passed without measuring anything.
 - `solve-challenge` no longer loads for a plain coding question. A translated rule in `.upstream-sync.json` adds one sentence to its mirrored description; the negative routing case went from 19 of 30 passing runs to 48 of 54.
 
 ### Changed
 
+- Gate G6 (`verify.py antigravity`) fails on a truncated `SKILL.md`. It accepted that warning while upstream's three oversized files were unsplit (ADR 0005).
 - The Routing Eval gate (`verify.py routing`) no longer fails on noise. Baselines are pass rates from 10 runs per case, a case fails only on an exact binomial test that a 10-run recheck confirms, errored runs are measured again, and each eval waits until no plugin file has been hard-linked for 60 seconds. [ADR 0006](docs/adr/0006-routing-gate-statistics.md) gives the reasons.
 
 ## 1.4.0 — 2026-12-11

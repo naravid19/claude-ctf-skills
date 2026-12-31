@@ -1,14 +1,14 @@
 # CTF Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin%20v1.4.0-8A2BE2.svg)](https://docs.anthropic.com/en/docs/claude-code)
+[![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-plugin%20v1.5.0-8A2BE2.svg)](https://docs.anthropic.com/en/docs/claude-code)
 [![Skills](https://img.shields.io/badge/skills-12%20categories-blue.svg)](#what-inside)
-[![Techniques](https://img.shields.io/badge/techniques-124%20documents-orange.svg)](#what-inside)
+[![Techniques](https://img.shields.io/badge/techniques-127%20documents-orange.svg)](#what-inside)
 [![Scripts](https://img.shields.io/badge/scripts-10%20exploit%20tools-emerald.svg)](#exploit--automation-suite)
 [![Subagents](https://img.shields.io/badge/subagents-9%20specialists-blueviolet.svg)](#2-orchestrator-skills--subagents)
 [![Catalog](https://img.shields.io/badge/web%20catalog-live-cyan.svg)](https://naravid19.github.io/claude-ctf-skills/)
 
-A production-grade **Claude Code plugin** and Agent Skills repository that turns AI coding assistants into competitive Capture The Flag (CTF) security researchers. Built on real competition writeups from CTFTime, it equips agents with **124 modular technique guides**, **10 verified exploit generator scripts**, and a **hierarchical multi-subagent team** (`ctf-solver` team leader + 8 specialized category subagents).
+A production-grade **Claude Code plugin** and Agent Skills repository that turns AI coding assistants into competitive Capture The Flag (CTF) security researchers. Built on real competition writeups from CTFTime, it equips agents with **127 modular technique guides**, **10 verified exploit generator scripts**, and a **hierarchical multi-subagent team** (`ctf-solver` team leader + 8 specialized category subagents).
 
 > **Live Web Catalog**: Explore all skills, techniques, and tools with instant search at [naravid19.github.io/claude-ctf-skills](https://naravid19.github.io/claude-ctf-skills/).  
 > **Upstream Attribution**: Core techniques based on [ljagiello/ctf-skills](https://github.com/ljagiello/ctf-skills) (MIT). Write-up: [lukasz.jagiello.org/projects/ctf-skills](https://lukasz.jagiello.org/projects/ctf-skills). Support the original author via [GitHub Sponsors](https://github.com/sponsors/ljagiello). Repackaged with Claude Code Plugin architecture, multi-subagent hierarchy, skill-scoped exploit scripts, and an interactive web catalog.
@@ -123,7 +123,7 @@ git clone https://github.com/naravid19/claude-ctf-skills
 agy plugin install ./claude-ctf-skills
 ```
 
-This installs all 12 skills and 9 subagents. Antigravity loads only the first 24,000 bytes of a `SKILL.md`, so the tails of `ctf-crypto`, `ctf-forensics` and `ctf-misc` are cut off (see [ADR 0005](docs/adr/0005-dual-target-harness.md)).
+This installs all 12 skills and 9 subagents.
 
 ---
 
@@ -138,7 +138,7 @@ This installs all 12 skills and 9 subagents. Antigravity loads only the first 24
 | [**ctf-reverse**](skills/ctf-reverse/SKILL.md) | 22 | 1 | ELF/PE binaries, APK reverse engineering, WebAssembly (WASM), firmware, custom VM bytecode architectures, Unicorn Engine CPU emulation tracer, radare2/r2pipe scripting, MBA simplification |
 | [**ctf-crypto**](skills/ctf-crypto/SKILL.md) | 20 | 2 | RSA (Wiener, Fermat, Common Factor, Hastad, Common Modulus, Bleichenbacher), CBC padding oracle suite (decrypt & forge), AES modes, ECC (Pollard rho, invalid curve), lattices (LLL, CVP, LWE), Diffie-Hellman confinement, Poly1305, Post-Quantum, ZKP |
 | [**ctf-forensics**](skills/ctf-forensics/SKILL.md) | 15 | — | Memory analysis (Volatility 3), ext4/NTFS disk images, PCAP network streams, steganography (incl. C2PA/APPn segments), PDF revision recovery & malicious PDF triage, registry forensics, side-channel power/timing, audio & SDR |
-| [**ctf-misc**](skills/ctf-misc/SKILL.md) | 13 | — | Pyjail sandbox escapes (audit-hook trampolines), Bashjail escapes (`BASH_ENV` injection), esoteric languages, Trojan Source BiDi controls, QR polyglots, z3 constraint solving |
+| [**ctf-misc**](skills/ctf-misc/SKILL.md) | 14 | — | Pyjail sandbox escapes (audit-hook trampolines), Bashjail escapes (`BASH_ENV` injection), esoteric languages, Trojan Source BiDi controls, QR polyglots, z3 constraint solving |
 | [**ctf-ai-ml**](skills/ctf-ai-ml/SKILL.md) | 4 | — | Adversarial perturbation (FGSM), prompt injection, LLM jailbreaks, model extraction, training data poisoning, LoRA adapter tampering |
 | [**ctf-malware**](skills/ctf-malware/SKILL.md) | 4 | — | PowerShell/VBS deobfuscation, C2 traffic extraction, PE/.NET reversing, shellcode extraction, YARA rule generation, anti-analysis detection, MCP tooling |
 | [**ctf-osint**](skills/ctf-osint/SKILL.md) | 4 | — | Geolocation, DNS infrastructure, username correlation, reverse image search, Google dorking, Wayback Machine archives, MCP tooling |

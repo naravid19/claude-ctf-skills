@@ -1,6 +1,6 @@
 {
   "upstream": "https://github.com/ljagiello/ctf-skills",
-  "sync_point": "dc851bc2769c118bc3445fc002ea0c7bc002d3e7",
+  "sync_point": "0e29246660da8f9b804a26d32b29b8f63ceaf55f",
   "path_mapping": [
     {"match": ".github/*", "category": "excluded", "reason": "This repository keeps its own CI and issue templates."},
     {"match": ".opencode/*", "category": "excluded", "reason": "ADR 0002: OpenCode agents are not a Target Harness."},
@@ -25,6 +25,13 @@
     {"match": "solve-challenge/SKILL.md", "category": "translated", "target": "skills/{path}",
      "rewrites": [["not the deepest reference for category-specific techniques.", "not the deepest reference for category-specific techniques. Do not use it for an ordinary programming task that involves no challenge artifact."]],
      "reason": "The Routing Eval's negative case loaded solve-challenge for a plain coding question in 11 of 30 runs; this sentence cut that to 2 of 20."},
+
+    {"match": "tests/test_install_names.py", "category": "translated", "target": "{path}",
+     "rewrites": [["SKIPPED_DIRS = {\".git\", ", "SKIPPED_DIRS = {\".git\", \"reference\", "]],
+     "reason": "The upstream clone in reference/ names the bad packages on purpose in its excluded evals."},
+    {"match": "tests/test_skill_body_size.py", "category": "translated", "target": "{path}",
+     "rewrites": [["REPO_ROOT.glob(\"*/SKILL.md\")", "REPO_ROOT.glob(\"skills/*/SKILL.md\")"]],
+     "reason": "Skills live under skills/."},
 
     {"match": ".gitignore", "category": "shared", "target": "{path}", "reason": "Paths differ under the plugin layout."},
     {"match": ".markdownlint-cli2.yaml", "category": "shared", "target": "{path}", "reason": "Ignores differ because evals/ and .opencode/ are excluded."},
