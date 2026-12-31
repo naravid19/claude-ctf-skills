@@ -20,6 +20,7 @@ Upstream sync `dc851bc..0e29246`: install lines that named the wrong package are
 ### Fixed
 
 - `ctf-solver` now says when to pick it: an unknown category, a bundle that spans several categories, or an end-to-end solve. A mixed bundle went to `ctf-forensics` in 2 of 10 runs before; `subagent-ctf-solver` now passes 43 of 43 runs, and its baseline is 1.00.
+- `verify.py routing` fails when `--case` matches no case. It passed without measuring anything.
 - `solve-challenge` no longer loads for a plain coding question. A translated rule in `.upstream-sync.json` adds one sentence to its mirrored description; the negative routing case went from 19 of 30 passing runs to 48 of 54.
 
 ### Changed

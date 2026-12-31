@@ -422,6 +422,9 @@ def routing(args: argparse.Namespace) -> int:
     result = run_eval(claude, ev, "routing", args.case, args.runs, args)
     if result is None:
         return 1
+    if not result["cases"]:
+        print(f"FAIL no case ran: nothing in evals/ matches --case {args.case}")
+        return 1
     ok = not result.get("partial")
     if not ok:
         print(f"FAIL partial run: {result.get('partialReason')}")

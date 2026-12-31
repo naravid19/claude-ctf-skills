@@ -1,7 +1,9 @@
 """The Routing Eval gate's comparison rule (ADR 0006)."""
 
+import argparse
 import importlib.util
 import math
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -84,6 +86,18 @@ class WaitUnlinkedTest(unittest.TestCase):
             mock.patch.object(verify.time, "sleep"),
         ):
             self.assertEqual(verify.wait_unlinked(quiet=0, limit=0.01), ["skills/a.md"])
+
+
+class RoutingTest(unittest.TestCase):
+    def test_a_glob_that_matches_no_case_fails(self):
+        args = argparse.Namespace(case="routing-[a-m]*", runs=3, update_baseline=False)
+        with (
+            tempfile.TemporaryDirectory() as ev,
+            mock.patch.object(verify.shutil, "which", lambda _: "claude"),
+            mock.patch.object(verify, "evidence_dir", lambda: Path(ev)),
+            mock.patch.object(verify, "run_eval", lambda *_: {"cases": []}),
+        ):
+            self.assertEqual(verify.routing(args), 1)
 
 
 if __name__ == "__main__":
