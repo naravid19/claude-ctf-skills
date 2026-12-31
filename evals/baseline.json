@@ -1,133 +1,166 @@
 {
   "routing-ai-ml-adversarial-example-against-an-image-classifier": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-ai-ml-chatbot-guarding-a-secret-in-its-system-prompt": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-crypto-ecdsa-signatures-with-repeated-nonce": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-crypto-rsa-with-small-public-exponent": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-dispatcher-unknown-category-bundle": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "routing-forensics-jpeg-with-content-credentials-and-a-private-app-segment": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-forensics-memory-dump-plus-pcap": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-forensics-pdf-whose-earlier-revision-still-holds-removed-text": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-forensics-stego-in-an-innocent-looking-png": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-forensics-vs-malware-boundary-phishing-pdf-with-openaction-javascript": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-malware-obfuscated-dropper-with-encrypted-c2": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-misc-python-jail-with-unicode-filtering": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-misc-source-review-where-displayed-logic-differs-from-executed-logic": {
-    "with": 0.8333,
-    "without": 0.75
+    "runs": 10,
+    "with": 0.4,
+    "without": 0.0
   },
   "routing-negative-ordinary-coding-question-loads-no-ctf-skill": {
-    "with": 0.6667,
+    "runs": 10,
+    "with": 0.8,
     "without": 1.0
   },
   "routing-osint-geolocate-a-street-photo": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-pwn-heap-uaf-with-libc-leak": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-pwn-vs-reverse-boundary-known-format-string-bug": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-reverse-stripped-binary-with-custom-vm": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-reverse-vs-pwn-boundary-packed-elf-with-anti-debug": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.5
+    "without": 0.0
   },
   "routing-similar-search-find-related-writeups": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.5
+    "without": 0.0
   },
   "routing-web-flask-app-with-jwt-upload-admin-bot": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-web-misc-is-fallback-not-default-unusual-but-still-web": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.6667
+    "without": 0.0
   },
   "routing-web-php-source-with-bidi-controls-in-the-parameter-name-trojan-source": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.75
+    "without": 0.0
   },
   "routing-writeup-document-a-solved-challenge": {
+    "runs": 10,
     "with": 1.0,
-    "without": 0.5
+    "without": 0.0
   },
   "subagent-ctf-crypto": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-forensics": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-malware": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-misc": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-osint": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-pwn": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-reverse": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-solver": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   },
   "subagent-ctf-web": {
+    "runs": 10,
     "with": 1.0,
     "without": 0.0
   }

@@ -9,6 +9,10 @@ All notable changes to this project are documented here. This project adheres to
 - `ctf-solver` now says when to pick it: an unknown category, a bundle that spans several categories, or an end-to-end solve. A mixed bundle went to `ctf-forensics` in 2 of 10 runs before; `subagent-ctf-solver` now passes 43 of 43 runs, and its baseline is 1.00.
 - `solve-challenge` no longer loads for a plain coding question. A translated rule in `.upstream-sync.json` adds one sentence to its mirrored description; the negative routing case went from 19 of 30 passing runs to 48 of 54.
 
+### Changed
+
+- The Routing Eval gate (`verify.py routing`) no longer fails on noise. Baselines are pass rates from 10 runs per case, a case fails only on an exact binomial test that a 10-run recheck confirms, errored runs are measured again, and each eval waits until no plugin file has been hard-linked for 60 seconds. [ADR 0006](docs/adr/0006-routing-gate-statistics.md) gives the reasons.
+
 ## 1.4.0 — 2026-12-11
 
 Upstream sync `2ad85d3..dc851bc` through the new sync tooling, native Antigravity loading, and a Routing Eval with its first baseline.

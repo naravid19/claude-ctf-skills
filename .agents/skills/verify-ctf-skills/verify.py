@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -323,18 +324,35 @@ def antigravity(_: argparse.Namespace) -> int:
 
 
 BASELINE = REPO / "evals" / "baseline.json"
+# ADR 0006: every baseline comes from BASELINE_RUNS runs per case, and a case
+# that looks worse is measured again at CONFIRM_RUNS before the gate fails it.
+BASELINE_RUNS = 10
+CONFIRM_RUNS = 10
+# The chance that one check fails a case whose pass rate did not change.
+ALPHA = 0.05
 
 
-def arm_scores(case: dict) -> dict[str, float]:
-    """Mean score of each arm's runs, from `claude plugin eval --json`."""
+def arm_passes(case: dict) -> dict[str, tuple[int, int]]:
+    """(passed, measured) runs of each arm. A run that errored measured nothing."""
     return {
-        arm: round(sum(r["score"] for r in runs) / len(runs), 4)
+        arm: (sum(bool(r["passed"]) for r in ok), len(ok))
         for arm, runs in case["arms"].items()
-        if runs
+        if (ok := [r for r in runs if not r.get("error")])
     }
 
 
-HARD_LINK = "hard link"
+def regressed(rate: float, base_runs: int, passes: int, runs: int) -> bool:
+    """True when `passes` of `runs` is too few to come from the baseline rate.
+
+    Exact binomial test: fail only when a pass count this low has less than
+    ALPHA chance at the baseline rate. N of N baseline runs cannot show the
+    rate is exactly 1, so the test reads it as 1 - 0.5/N.
+    """
+    p = min(rate, 1 - 0.5 / base_runs)
+    tail = sum(
+        math.comb(runs, k) * p**k * (1 - p) ** (runs - k) for k in range(passes + 1)
+    )
+    return tail < ALPHA
 
 
 def linked_files() -> list[str]:
@@ -353,17 +371,43 @@ def linked_files() -> list[str]:
     return linked
 
 
+def wait_unlinked(quiet: float = 60, limit: float = 900) -> list[str]:
+    """Wait until no plugin file has had a second name for `quiet` seconds.
+
+    A sync client (Google Drive for desktop) links each changed file into its
+    upload folder for tens of seconds. Returns the files still linked at `limit`.
+    """
+    start = calm = time.monotonic()
+    while (now := time.monotonic()) - start < limit:
+        if linked_files():
+            calm = now
+        elif now - calm >= quiet:
+            return []
+        time.sleep(2)
+    return linked_files()
+
+
 def all_runs(case: dict) -> list[dict]:
     return [run for runs in case["arms"].values() for run in runs]
 
 
 def run_eval(
-    claude: str, ev: Path, label: str, case: str | None, args: argparse.Namespace
+    claude: str,
+    ev: Path,
+    label: str,
+    case: str | None,
+    runs: int,
+    args: argparse.Namespace,
 ) -> dict | None:
     """Run `claude plugin eval` and return its --json result, or None."""
+    # The CLI refuses every run that starts while a plugin file has a second
+    # name, without naming the file, so wait it out and name it here.
+    if linked := wait_unlinked():
+        print("FAIL files with a second name: " + ", ".join(linked))
+        return None
     out = ev / f"{label}.json"
     cmd = [claude, "plugin", "eval", str(REPO), "--model", "haiku"]
-    cmd += ["--runs", str(args.runs), "--max-cost-usd", str(args.max_cost_usd)]
+    cmd += ["--runs", str(runs), "--max-cost-usd", str(args.max_cost_usd)]
     cmd += ["--no-publish", "--trust-plugin", "--json", str(out)]
     # Results left in evals/results/ are hard-linked, and the next run refuses
     # every case because of them, so keep them out of the plugin.
@@ -379,64 +423,80 @@ def run_eval(
 
 
 def routing(args: argparse.Namespace) -> int:
-    """Gate B2 (ADR 0004): the Routing Eval scores no case below its baseline."""
+    """Gate B2 (ADRs 0004, 0006): no case passes fewer runs than its baseline allows."""
     claude = shutil.which("claude")
     if not claude:
         print("FAIL claude is not on PATH")
         return 1
-    # The CLI refuses every run that starts while any file in the plugin has a
-    # second name, without naming the file, so name it here.
-    if linked := linked_files():
-        print("FAIL files with a second name: " + ", ".join(linked))
+    if args.update_baseline and args.runs < BASELINE_RUNS:
+        print(f"FAIL --update-baseline needs --runs {BASELINE_RUNS} or more")
         return 1
-    ev = evidence_dir()
-    result = run_eval(claude, ev, "routing", args.case, args)
-    if result is None:
-        return 1
-    if any(
-        HARD_LINK in (r.get("error") or "")
-        for c in result["cases"]
-        for r in all_runs(c)
-    ):
-        print(
-            "FAIL a run was refused as hard-linked: a process wrote a file with "
-            "two names into the repo during the eval. Run nothing in the repo "
-            "while the eval runs. Linked now: " + (", ".join(linked_files()) or "none")
-        )
-    scores = {c["name"]: arm_scores(c) for c in result["cases"]}
     baseline = (
         json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.is_file() else {}
     )
+    ev = evidence_dir()
+    result = run_eval(claude, ev, "routing", args.case, args.runs, args)
+    if result is None:
+        return 1
     ok = not result.get("partial")
     if not ok:
         print(f"FAIL partial run: {result.get('partialReason')}")
-    # An errored run (for example "Not logged in") scores 0 without measuring.
-    errors = {
-        run["error"]
-        for case in result["cases"]
-        for run in all_runs(case)
-        if run.get("error")
-    }
-    for error in sorted(errors):
-        ok = False
-        print(f"FAIL run error: {error}")
-    for name, arms in scores.items():
-        was = baseline.get(name, {}).get("with")
-        now = arms.get("with", 0.0)
-        drop = was is not None and now < was
-        ok &= not drop
-        print(
-            f"{'FAIL' if drop else 'ok  '} {name}: with {now:.2f} "
-            f"without {arms.get('without', float('nan')):.2f} "
-            f"baseline {'-' if was is None else f'{was:.2f}'}"
+    cost = result.get("costUsd", 0)
+
+    def errors(case: dict) -> set[str]:
+        return {r["error"] for r in all_runs(case) if r.get("error")}
+
+    def worse(name: str, arms: dict[str, tuple[int, int]]) -> bool:
+        base, (passes, runs) = baseline.get(name, {}), arms.get("with", (0, 0))
+        return (
+            "runs" in base
+            and runs > 0
+            and regressed(base["with"], base["runs"], passes, runs)
         )
-    print(f"cost: ${result.get('costUsd', 0):.2f}  evidence: {ev}")
+
+    # A run that errored (a hard link, a network drop, a timeout) measured
+    # nothing, so its case is measured again. The gate fails only when the
+    # recheck errors too, as it does after a lost login.
+    passes = {c["name"]: arm_passes(c) for c in result["cases"]}
+    recheck = sorted(
+        {c["name"] for c in result["cases"] if errors(c)}
+        | {n for n, arms in passes.items() if worse(n, arms)}
+    )
+    for i, name in enumerate(recheck):
+        print(f"recheck {name} at {CONFIRM_RUNS} runs")
+        again = run_eval(claude, ev, f"recheck-{i}", name, CONFIRM_RUNS, args)
+        case = next(
+            (c for c in (again or {}).get("cases", []) if c["name"] == name), None
+        )
+        if case is None or errors(case):
+            ok = False
+            why = "; ".join(sorted(errors(case))) if case else "no result"
+            print(f"FAIL {name}: the recheck did not measure it: {why}")
+            continue
+        cost += again.get("costUsd", 0)
+        passes[name] = arm_passes(case)
+    for name, arms in sorted(passes.items()):
+        drop = worse(name, arms)
+        ok &= not drop
+        base = baseline.get(name, {})
+        (p, n), (pw, nw) = arms.get("with", (0, 0)), arms.get("without", (0, 0))
+        was = f"{base['with']:.2f} of {base['runs']}" if "runs" in base else "-"
+        print(
+            f"{'FAIL' if drop else 'ok  '} {name}: with {p}/{n} "
+            f"without {pw}/{nw} baseline {was}"
+        )
+    print(f"cost: ${cost:.2f}  evidence: {ev}")
     if args.update_baseline:
         if not ok:
             print("baseline NOT updated: the run failed the gate")
             return 1
+        rates = {
+            name: {arm: round(p / n, 4) for arm, (p, n) in arms.items()}
+            | {"runs": arms.get("with", (0, 0))[1]}
+            for name, arms in passes.items()
+        }
         BASELINE.write_text(
-            json.dumps({**baseline, **scores}, indent=2, sort_keys=True) + "\n",
+            json.dumps({**baseline, **rates}, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
         print(f"baseline updated: {BASELINE}")
